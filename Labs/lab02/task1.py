@@ -14,7 +14,9 @@ EMAIL_REGEX = re.compile(r"^[a-zA-Z][a-zA-Z0-9_.]{2,63}@[a-zA-Z0-9.-]+\.[a-zA-Z]
 class User:
     """Базовий клас користувача з безпечним збереженням пароля та валідацією email."""
 
-    def __init__(self, username: str, email: str, role: str = "user", active: bool = True) -> None:
+    def __init__(
+        self, username: str, email: str, role: str = "user", active: bool = True
+    ) -> None:
         self.username = username
         self.role = role
         self.active = active
@@ -140,7 +142,9 @@ class AuditLog:
 
     def add_log(self, username: str, action: str) -> None:
         """Фіксує подію в журналі із поточним часом UTC."""
-        entry = LogEntry(timestamp=datetime.now(timezone.utc), username=username, action=action)
+        entry = LogEntry(
+            timestamp=datetime.now(timezone.utc), username=username, action=action
+        )
         self._logs.append(entry)
 
     def show_all(self) -> list[LogEntry]:
@@ -163,7 +167,9 @@ class UserAccount:
     def login(self, username: str, password: str, ip: str) -> bool:
         """Автентифікація: перевіряє активність, пароль, оновлює сесію та аудит."""
         if not self.user.active or self.user.username != username:
-            self.audit_log.add_log(username, "login_failure: account_inactive_or_wrong_user")
+            self.audit_log.add_log(
+                username, "login_failure: account_inactive_or_wrong_user"
+            )
             return False
 
         if not self.user.check_password(password):
@@ -210,7 +216,9 @@ class UserAccount:
                 raise TypeError("Статус active повинен бути булевим значенням.")
             self.user.active = value
         elif key in ("__password_hash", "__password_salt", "session", "user"):
-            raise KeyError(f"Пряма модифікація поля '{key}' через словниковий доступ заборонена.")
+            raise KeyError(
+                f"Пряма модифікація поля '{key}' через словниковий доступ заборонена."
+            )
         else:
             raise KeyError(f"Невідомий ключ '{key}' для запису.")
 
@@ -244,7 +252,9 @@ def run_oop_demo() -> None:
     roman_admin.set_password("AdminMasterPass#2026")
     print(f"   Початковий стан: {roman_admin}")
     roman_admin.grant_permission("export_reports")
-    print(f"   Чи є право 'export_reports': {roman_admin.has_permission('export_reports')}")
+    print(
+        f"   Чи є право 'export_reports': {roman_admin.has_permission('export_reports')}"
+    )
     roman_admin.revoke_permission("read_logs")
     print(f"   Після змін: {roman_admin}")
 

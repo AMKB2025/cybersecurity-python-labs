@@ -16,9 +16,16 @@ LOG_PATTERN = re.compile(
 
 # Сигнатури базових веб-атак для пошуку в URI запиту
 ATTACK_SIGNATURES = {
-    "SQLi": re.compile(r"(union\s+select|select\s+.*\s+from|sleep\(|\b(and|or)\b\s+\d+=\d+|')", re.IGNORECASE),
-    "Directory Traversal": re.compile(r"(\.\./|\.\.\\|/etc/passwd|/windows/win.ini)", re.IGNORECASE),
-    "XSS": re.compile(r"(<script.*?>|alert\(|javascript:|onerror=|<img\s+src=)", re.IGNORECASE),
+    "SQLi": re.compile(
+        r"(union\s+select|select\s+.*\s+from|sleep\(|\b(and|or)\b\s+\d+=\d+|')",
+        re.IGNORECASE,
+    ),
+    "Directory Traversal": re.compile(
+        r"(\.\./|\.\.\\|/etc/passwd|/windows/win.ini)", re.IGNORECASE
+    ),
+    "XSS": re.compile(
+        r"(<script.*?>|alert\(|javascript:|onerror=|<img\s+src=)", re.IGNORECASE
+    ),
 }
 
 
@@ -65,7 +72,9 @@ def parse_log_line(line: str) -> LogEntry | None:
     data = match.groupdict()
     try:
         raw_time = data["timestamp"].split()[0]
-        dt = datetime.strptime(raw_time, "%d/%b/%Y:%H:%M:%S").replace(tzinfo=timezone.utc)
+        dt = datetime.strptime(raw_time, "%d/%b/%Y:%H:%M:%S").replace(
+            tzinfo=timezone.utc
+        )
         status = int(data["status"])
         size = int(data["size"]) if data["size"].isdigit() else 0
         return LogEntry(
@@ -136,7 +145,9 @@ def analyze_logs(
     if entries:
         start_time = min(e.timestamp for e in entries).strftime("%Y-%m-%d %H:%M:%S")
         end_time = max(e.timestamp for e in entries).strftime("%Y-%m-%d %H:%M:%S")
-        logger.info(f"Processed {len(entries)} log entries from {start_time} to {end_time}.")
+        logger.info(
+            f"Processed {len(entries)} log entries from {start_time} to {end_time}."
+        )
     else:
         logger.warning("У файлі логу не знайдено валідних записів.")
 
@@ -155,17 +166,25 @@ def print_cli_summary(
     min_status: int,
 ) -> None:
     """Виводить відформатовані результати аналізу в термінал згідно з прикладом у завданні."""
-    status_label = f"({min_status // 100}xx/5xx)" if min_status == 400 else f"(>={min_status})"
-    print(f"\n=== Top-{len(top_errors)} IP Addresses with Error Statuses {status_label} ===")
+    status_label = (
+        f"({min_status // 100}xx/5xx)" if min_status == 400 else f"(>={min_status})"
+    )
+    print(
+        f"\n=== Top-{len(top_errors)} IP Addresses with Error Statuses {status_label} ==="
+    )
     for ip, total_errors, breakdown in top_errors:
-        breakdown_str = ", ".join(f"{code}: {cnt}" for code, cnt in sorted(breakdown.items()))
+        breakdown_str = ", ".join(
+            f"{code}: {cnt}" for code, cnt in sorted(breakdown.items())
+        )
         print(f"{ip:<16} {total_errors} errors ({breakdown_str})")
 
     print("\n=== Detected Attack Signatures ===")
     if not attacks:
         print("Аномалій або підозрілих сигнатур атак не виявлено.")
     for alert in attacks:
-        print(f"[ALERT] Potential {alert.attack_type} attack from {alert.ip}: \"{alert.uri}\"")
+        print(
+            f'[ALERT] Potential {alert.attack_type} attack from {alert.ip}: "{alert.uri}"'
+        )
 
 
 def export_report(
@@ -199,9 +218,13 @@ def export_report(
             writer = csv.writer(f)
             writer.writerow(["Section", "Type_Or_IP", "Details", "Extra"])
             for ip, total, breakdown in top_errors:
-                writer.writerow(["TOP_ERROR_IP", ip, f"Total Errors: {total}", str(breakdown)])
+                writer.writerow(
+                    ["TOP_ERROR_IP", ip, f"Total Errors: {total}", str(breakdown)]
+                )
             for alert in attacks:
-                writer.writerow(["ATTACK_ALERT", alert.ip, alert.attack_type, alert.uri])
+                writer.writerow(
+                    ["ATTACK_ALERT", alert.ip, alert.attack_type, alert.uri]
+                )
 
     logger.info(f"Analysis report saved to {output_path}")
 

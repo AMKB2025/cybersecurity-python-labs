@@ -69,10 +69,7 @@ def evaluate_password_strength(
 
     # Перевірка виконання всіх критеріїв безпеки
     all_secure = (
-        checks["length"]
-        and checks["digits"]
-        and checks["upper"]
-        and checks["special"]
+        checks["length"] and checks["digits"] and checks["upper"] and checks["special"]
     )
 
     # 2. Дуже сильний (всі критерії, довжина >= min + 4, унікальний у списку)

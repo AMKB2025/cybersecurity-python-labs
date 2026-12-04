@@ -16,10 +16,14 @@ def build_cli_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Лабораторна робота №2: CLI-утиліти для задач кібербезпеки."
     )
-    subparsers = parser.add_subparsers(dest="command", required=True, help="Режим роботи")
+    subparsers = parser.add_subparsers(
+        dest="command", required=True, help="Режим роботи"
+    )
 
     # Підкоманда demo (Завдання 1)
-    subparsers.add_parser("demo", help="Запустити демонстрацію об'єктної моделі (Завдання 1).")
+    subparsers.add_parser(
+        "demo", help="Запустити демонстрацію об'єктної моделі (Завдання 1)."
+    )
 
     # Підкоманда analyze (Завдання 2)
     analyze_parser = subparsers.add_parser(

@@ -55,52 +55,51 @@ uvicorn labs.lab03.main:app --reload --host 127.0.0.1 --port 8000
 
 ### Перевірка доступності сервісу та даних студента
 ```bash
-curl -i "[http://127.0.0.1:8000/ping](http://127.0.0.1:8000/ping)"
-curl -i "[http://127.0.0.1:8000/student](http://127.0.0.1:8000/student)"
+curl -i "http://127.0.0.1:8000/ping"
+curl -i "http://127.0.0.1:8000/student"
 ```
 
 ### Категорії
 ```bash
 # Список усіх категорій
-curl -i "[http://127.0.0.1:8000/categories](http://127.0.0.1:8000/categories)"
+curl -i "http://127.0.0.1:8000/categories"
 
 # Створення нової категорії
-curl -i -X POST "[http://127.0.0.1:8000/categories](http://127.0.0.1:8000/categories)" \
+curl -i -X POST "http://127.0.0.1:8000/categories" \
   -H "Content-Type: application/json" \
   -d '{"name": "auth"}'
 
 # Видалення порожньої категорії (замість 4 вкажіть актуальний id)
-curl -i -X DELETE "[http://127.0.0.1:8000/categories/4](http://127.0.0.1:8000/categories/4)"
+curl -i -X DELETE "http://127.0.0.1:8000/categories/4"
 ```
 
 ### Записи (CRUD та фільтрація)
 ```bash
 # Отримання списку з фільтрами та пагінацією
-curl -i "[http://127.0.0.1:8000/records?category_id=1&status=new&min_value=7.0&limit=5&offset=0](http://127.0.0.1:8000/records?category_id=1&status=new&min_value=7.0&limit=5&offset=0)"
+curl -i "http://127.0.0.1:8000/records?category_id=1&status=new&min_value=7.0&limit=5&offset=0"
 
 # Пошук за підрядком у назві
-curl -i "[http://127.0.0.1:8000/records?q=01](http://127.0.0.1:8000/records?q=01)"
+curl -i "http://127.0.0.1:8000/records?q=01"
 
 # Створення окремого запису
-curl -i -X POST "[http://127.0.0.1:8000/records](http://127.0.0.1:8000/records)" \
+curl -i -X POST "http://127.0.0.1:8000/records" \
   -H "Content-Type: application/json" \
   -d '{"code": "V01-TEST", "title": "Навчальна знахідка", "category_id": 1, "value": 7.5, "status": "new"}'
 
 # Читання одного запису за id
-curl -i "[http://127.0.0.1:8000/records/9](http://127.0.0.1:8000/records/9)"
+curl -i "http://127.0.0.1:8000/records/9"
 
 # Повна заміна полів запису (PUT)
-curl -i -X PUT "[http://127.0.0.1:8000/records/9](http://127.0.0.1:8000/records/9)" \
+curl -i -X PUT "http://127.0.0.1:8000/records/9" \
   -H "Content-Type: application/json" \
   -d '{"code": "V01-TEST", "title": "Оновлена навчальна знахідка", "category_id": 1, "value": 8.2, "status": "in_progress"}'
 
 # Видалення запису
-curl -i -X DELETE "[http://127.0.0.1:8000/records/9](http://127.0.0.1:8000/records/9)"
-```
+curl -i -X DELETE "http://127.0.0.1:8000/records/9"```
 
 ### Пакетне створення в одній транзакції
 ```bash
-curl -i -X POST "[http://127.0.0.1:8000/records/bulk](http://127.0.0.1:8000/records/bulk)" \
+curl -i -X POST "http://127.0.0.1:8000/records/bulk" \
   -H "Content-Type: application/json" \
   -d '[
     {"code": "V01-B1", "title": "Пакетна знахідка 1", "category_id": 1, "value": 6.5, "status": "new"},
